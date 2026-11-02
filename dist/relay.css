@@ -141,6 +141,8 @@ section{padding-block:clamp(56px,8vw,104px)}
 /* ---------- phone / chat ---------- */
 .phone{background:var(--surface);border:1px solid var(--line);border-radius:26px;
   padding:16px;box-shadow:0 20px 50px -28px rgba(20,20,25,.42);max-width:400px;margin-inline:auto;width:100%}
+.phone-figure{margin:0;min-width:0}
+.phone-caption{text-align:center;margin-top:12px}
 .phone-top{display:flex;align-items:center;gap:9px;padding:2px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .avatars{display:flex}
 .avatars span{width:25px;height:25px;border-radius:50%;background:var(--sunk);border:2px solid var(--surface);

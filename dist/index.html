@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relay — the shared AI agent for group travel</title>
-<meta name="description" content="Text Relay where your group wants to go and add your friends' numbers. Relay asks everyone what they actually want in private, sends two or three options to vote on, then books each person's trip. Stop being the group's travel agent.">
+<meta name="description" content="Text Relay where your group wants to go, then share your trip code with your friends. Relay asks everyone what they actually want in private, sends two or three options to vote on, then books each person's trip. Stop being the group's travel agent.">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:title" content="Relay — the shared AI agent for group travel">
 <meta property="og:description" content="Five people, twenty messages, still no dates. Text Relay: it closes the decision, then books the trip.">
@@ -46,10 +46,10 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="pill"><span class="dot"></span> Private beta · first groups this month</p>
+      <p class="pill"><span class="dot"></span> Early prototype · onboarding our first groups</p>
       <h1 class="h1">Stop being your group chat&rsquo;s travel agent.</h1>
       <p class="lede" style="margin-top:20px">
-        Text Relay where you want to go and add your friends&rsquo; numbers. Relay asks each
+        Text Relay where you want to go, then share your trip code with your friends. Relay asks each
         person what they actually want in private, sends two or three real options everyone
         votes on, then books each person&rsquo;s trip. No spreadsheet. No chasing four people for dates.
       </p>
@@ -57,10 +57,11 @@
         <a class="btn btn-primary btn-lg" href="#waitlist">Join the waitlist</a>
         <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
       </div>
-      <p class="fine hero-note">Works over iMessage. Nothing to download, nobody has to join anything.</p>
+      <p class="fine hero-note">Works over iMessage. Nothing to download.</p>
     </div>
 
-    <div class="phone" role="img" aria-label="A private iMessage conversation with Relay: it sends three hotel options with trade-offs, the traveller votes by replying with a number, and books by replying book it.">
+    <figure class="phone-figure">
+    <div class="phone" role="img" aria-label="An example of the experience we are building: a private iMessage conversation with Relay: it sends three hotel options with trade-offs, the traveller votes by replying with a number, and books by replying book it.">
       <div class="phone-top">
         <div class="avatars" aria-hidden="true">
           <span>R</span>
@@ -86,6 +87,8 @@
         <div class="msg me">book it</div>
       </div>
     </div>
+    <figcaption class="fine phone-caption">An example of the experience we&rsquo;re building.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -93,7 +96,7 @@
 <section class="panel" id="why">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">The real operating system of group travel</p>
+      <p class="eyebrow">Group trips shouldn&rsquo;t run on a group chat and a spreadsheet.</p>
       <h2 class="h2">A group chat, a spreadsheet, and one exhausted organiser.</h2>
       <p class="lede">
         Every AI travel product makes the planning faster. None of them take the organiser
@@ -123,7 +126,7 @@
       <li class="step">
         <div class="step-n">1</div>
         <div><h3 class="h3">Text Relay the trip</h3>
-        <p>The organiser texts where and when, then adds friends&rsquo; numbers. Relay opens a
+        <p>The organiser texts where and when, then shares the trip code with friends. Relay opens a
            trip &mdash; a shared object that outlives any single message.</p></div>
       </li>
       <li class="step">
@@ -177,7 +180,7 @@
         <div class="rows">
           <div class="row"><b>Sarah</b><span>Dec 21&ndash;27 is a hard wall</span></div>
           <div class="row"><b>Alex</b><span>$1,500 is real, not aspirational</span></div>
-          <div class="row"><b>Justin</b><span>Could leave Dec 20, would rather not</span></div>
+          <div class="row"><b>Jordan</b><span>Could leave Dec 20, would rather not</span></div>
           <div class="row"><b>Kevin</b><span>Will pay up for the hotel</span></div>
           <div class="row"><b>Emily</b><span>Vegetarian, dates flexible</span></div>
         </div>
@@ -193,6 +196,41 @@
         </p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ VISION ============ -->
+<section id="vision">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where this is going</p>
+      <h2 class="h2">Relay is built to disappear.</h2>
+      <p class="lede">The goal is travel with no app, no forms, no tabs.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 class="h3">Alone</h3>
+        <p>Text or voice-note it once (&ldquo;Flying to SF Friday, back Monday, no red-eyes,
+           aisle seat&rdquo;), and the options come back for you to verify.</p>
+      </div>
+      <div class="card">
+        <h3 class="h3">With a group</h3>
+        <p>Everyone says what they want and what they can&rsquo;t do, Relay keeps track of each
+           person&rsquo;s constraints, and the group verifies once.</p>
+      </div>
+      <div class="card">
+        <h3 class="h3">On your own accounts</h3>
+        <p>Other AI agents book from one marketplace. Relay is built to book on your own airline
+           and hotel loyalty accounts, so you keep your points and perks.</p>
+      </div>
+      <div class="card">
+        <h3 class="h3">It keeps managing the trip</h3>
+        <p>When plans change, it reprices and rebooks. Other AI books a trip and stops. Relay
+           manages the whole trip.</p>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:20px"><strong>Today Relay is an early prototype.</strong>
+       This is what we&rsquo;re building toward.</p>
   </div>
 </section>
 
@@ -221,15 +259,15 @@
     <div class="grid g2" style="margin-top:28px">
       <div class="card">
         <h3 class="h3">What it costs</h3>
-        <p>Free for the groups in our private beta. After that we expect a Trip Pass of
+        <p>Free for our first groups. After that we expect a Trip Pass of
            about <strong>$39 per trip</strong> &mdash; the organiser pays, or the group splits it
            for roughly $8 each. Not a monthly subscription; you don&rsquo;t travel monthly.</p>
       </div>
       <div class="card">
         <h3 class="h3">Who&rsquo;s building it</h3>
-        <p>Justin Long (founder) and Michael Duan (co-founder), with Allison on backend
-           and Esme on the groups using it. We&rsquo;re measuring ourselves on one thing this
-           quarter: whether a stalled decision closes in hours instead of a week.</p>
+        <p>Tianqin Long and Yu Duan, two co-founders building Relay part-time while studying
+           at UW and UIUC. We&rsquo;re measuring ourselves on one thing this quarter: whether a
+           stalled decision closes in hours instead of a week.</p>
       </div>
     </div>
   </div>
