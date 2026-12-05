@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sophia — Travel AI Agent by Relay</title>
+<meta name="description" content="Sophia is Relay's travel AI agent for groups, over iMessage. She asks each person what they want in private, finds real options that work for everyone, runs the vote, books each trip and keeps managing it.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c2442">
+<meta property="og:title" content="Sophia — Travel AI Agent by Relay">
+<meta property="og:description" content="Your travel companion, from ideas to tickets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://relay-travel.ai/sophia.html">
+<meta property="og:image" content="https://relay-travel.ai/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://relay-travel.ai/og-image.jpg">
+<link rel="canonical" href="https://relay-travel.ai/sophia.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Lexend+Exa:wght@500&display=swap">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .hero { text-align: center; }
+  .hero .wrap { display: flex; flex-direction: column; align-items: center; }
+  .hero .tagline { margin-top: 28px; }
+  .hero .lede { margin-left: auto; margin-right: auto; text-align: center; }
+  .hero .btn-row { justify-content: center; }
+
+  /* phone */
+  .phone { width: min(360px, 100%); margin: 0 auto; border-radius: 40px; padding: 14px; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); border: 1px solid var(--line2); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 40px 80px -40px rgba(0,0,0,.8); }
+  .screen { border-radius: 28px; background: #0f1430; padding: 18px 14px 20px; min-height: 520px; display: flex; flex-direction: column; gap: 8px; }
+  .who { text-align: center; font-size: 12px; color: var(--faint); margin-bottom: 8px; }
+  .who b { display: block; color: var(--ink); font: italic 500 22px/1.2 var(--serif); }
+  .b { max-width: 82%; padding: 9px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.4; }
+  .b.in { background: #262e52; color: var(--ink2); border-bottom-left-radius: 6px; align-self: flex-start; }
+  .b.out { background: linear-gradient(135deg, #f6b896, #c9b2ee); color: #1c2442; border-bottom-right-radius: 6px; align-self: flex-end; }
+  .opt { align-self: flex-start; width: 86%; border-radius: 18px; overflow: hidden; background: #262e52; border-bottom-left-radius: 6px; }
+  .opt .img { height: 92px; background: url("horizon.jpg") 60% 70% / cover; }
+  .opt .t { padding: 10px 13px 12px; font-size: 13.5px; color: var(--ink2); line-height: 1.45; }
+  .opt .t b { color: var(--ink); font-size: 14.5px; }
+  .opt .t .tot { color: var(--peach); font-weight: 600; }
+  .ts { text-align: center; font-size: 11px; color: var(--faint); margin: 6px 0 2px; }
+
+  .private-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+  @media (max-width: 900px) { .private-grid { grid-template-columns: minmax(0,1fr); } }
+
+  .change { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; }
+  .change > div { padding: 26px; border-left: 1px solid var(--line); min-width: 0; }
+  .change > div:first-child { border-left: 0; }
+  .change .k { color: var(--peach); }
+  @media (max-width: 760px) { .change { grid-template-columns: minmax(0,1fr); } .change > div { border-left: 0; border-top: 1px solid var(--line); } .change > div:first-child { border-top: 0; } }
+
+  .powered { text-align: center; }
+  .powered .mid { font: italic 500 15px/1 var(--serif); letter-spacing: .22em; color: var(--ink2); margin: 0 0 14px; }
+  .powered .wm-floyd { font-size: clamp(56px, 8vw, 100px); display: inline-block; }
+  .renders { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+  .renders span { padding: 9px 15px; border-radius: 999px; font-size: 14.5px; color: var(--ink); background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); border: 1px solid var(--line2); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Relay, home"><img src="relay-mark.png" alt="" width="34" height="34"><span>Relay</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="index.html#why">Why</a>
+      <a class="here" href="sophia.html" aria-current="page">Sophia</a>
+      <a href="floyd.html">Floyd</a>
+      <a href="index.html#us">Why Relay</a>
+      <a class="btn btn-primary" href="index.html#waitlist">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="wm-sophia" aria-label="Sophia">Sophia<span class="spark" aria-hidden="true">✦</span></h1>
+    <p class="wm-sub">TRAVEL AI AGENT</p>
+    <p class="tagline">Your travel companion, from ideas to tickets.</p>
+    <p class="lede">A group trip has one person doing everyone&rsquo;s job. Sophia takes that job:
+      she talks to each person, finds what works for all of you, books it, and stays with the trip
+      until you&rsquo;re home.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="index.html#waitlist">Bring Sophia a trip</a>
+      <a class="btn btn-ghost" href="#how">How she works</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">The problem</p>
+      <h2 class="h2">Every group trip has an unpaid travel agent.</h2>
+      <p class="lede">They chase four people for dates. Budgets live in private DMs because nobody
+        wants to say theirs out loud. The spreadsheet dies in a week. The flight that was $240 is now
+        $410, and the trip that was &ldquo;definitely happening&rdquo; quietly isn&rsquo;t.</p>
+    </div>
+    <div class="glass reveal">
+      <span class="k">What&rsquo;s actually hard</span>
+      <p style="color:var(--ink2);font-size:17px">Not finding a hotel. It&rsquo;s holding five people&rsquo;s private
+        constraints at once, closing a decision nobody wants to own, and then keeping the plan true
+        when it changes. That&rsquo;s the work Sophia is built for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" style="padding-top:0">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <div class="section-head reveal" style="margin-bottom:36px">
+        <p class="eyebrow">How Sophia works</p>
+        <h2 class="h2">Five steps, all by text.</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><div><h3 class="h3">Text Sophia where you want to go.</h3>
+          <p>&ldquo;LA, Dec 20&ndash;23, with friends.&rdquo; She asks for anything missing as one short checklist.</p></div></li>
+        <li class="reveal"><div><h3 class="h3">Share one link.</h3>
+          <p>Drop it in your group chat. Each friend taps it to join. No app to install.</p></div></li>
+        <li class="reveal"><div><h3 class="h3">Everyone answers in private.</h3>
+          <p>Sophia messages each person on their own: where they&rsquo;re flying from, which dates work,
+            their budget, what they want to do. She only asks again for what&rsquo;s missing.</p></div></li>
+        <li class="reveal"><div><h3 class="h3">Two or three real options. One vote.</h3>
+          <p>Each option is an area, a real hotel and a real flight for each person, with photos and
+            totals. The group picks.</p></div></li>
+        <li class="reveal"><div><h3 class="h3">Booked, and looked after.</h3>
+          <p>Sophia books each person&rsquo;s trip, splits the cost, and keeps watching it until
+            everyone&rsquo;s home.</p></div></li>
+      </ol>
+    </div>
+    <div class="reveal" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <p class="who"><b>Sophia</b>private chat</p>
+          <div class="b in">Hi Maya! Alex is planning LA for Dec 20&ndash;23 and added you. A few quick things: where are you flying from, which of those dates work, and roughly what&rsquo;s your budget? Only I see the budget.</div>
+          <div class="b out">Seattle, all 4 days, ~$600. I mostly want good food</div>
+          <p class="ts">Wed 7:42 PM</p>
+          <div class="b in">Everyone&rsquo;s in. Here&rsquo;s option 1 of 3:</div>
+          <div class="opt"><div class="img"></div><div class="t"><b>Silver Lake</b> &middot; walkable, the food option<br>Boutique hotel, 3 nights, shared room<br>Your flight: SEA&rarr;LAX Fri 9:10 AM, nonstop<br><span class="tot">Your total: $548</span></div></div>
+          <div class="b in">Reply 1, 2 or 3 to vote.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Private by design</p>
+      <h2 class="h2">Private inputs, one shared outcome.</h2>
+      <p class="lede">People tell the truth in private. Sophia is built around that.</p>
+    </div>
+    <div class="private-grid">
+      <div class="glass reveal"><span class="k">One to one</span><h3 class="h3">Never in your group chat.</h3>
+        <p>Sophia only talks to people one at a time. The group chat stays yours.</p></div>
+      <div class="glass reveal"><span class="k">Budgets</span><h3 class="h3">Nobody sees your number.</h3>
+        <p>Options are built to fit everyone&rsquo;s budget without anyone revealing theirs.</p></div>
+      <div class="glass reveal"><span class="k">Everyone</span><h3 class="h3">Android friends too.</h3>
+        <p>Every trip has a private web page anyone in the group can open, on any phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">After booking</p>
+      <h2 class="h2">Other AI books a trip and stops. Sophia manages it.</h2>
+      <p class="lede">Flights move. Someone drops out. A price falls. A booked trip is a living thing,
+        and that&rsquo;s where most of the stress actually is.</p>
+    </div>
+    <div class="glass change reveal" style="padding:0">
+      <div><span class="k">Notice</span><h3 class="h3">She sees the change.</h3>
+        <p>A schedule shift, a cancellation, a better price on what you already booked.</p></div>
+      <div><span class="k">Understand</span><h3 class="h3">She knows what it touches.</h3>
+        <p>A moved flight can break a hotel night, a transfer and someone&rsquo;s share of the cost.</p></div>
+      <div><span class="k">Ask</span><h3 class="h3">She proposes the fix, and asks first.</h3>
+        <p>Nothing about your trip changes without the yes of the people it affects.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POWERED BY FLOYD -->
+<section class="powered" style="padding-top:0">
+  <div class="wrap">
+    <div class="glass reveal" style="padding:clamp(36px,6vw,72px)">
+      <p class="mid">Powered by</p>
+      <p class="wm-floyd" aria-label="Floyd">Floyd</p>
+      <p class="lede" style="margin:22px auto 0;text-align:center">Sophia&rsquo;s results aren&rsquo;t
+        paragraphs. They&rsquo;re structured: options, votes, approvals, decisions, who owes what. That&rsquo;s
+        why the same trip can show up in whatever shape fits the moment.</p>
+      <div class="renders"><span>A bubble in iMessage</span><span>A trip page</span><span>A space on your laptop</span><span>A card on your phone</span><span>One sentence in your ear</span></div>
+      <a class="btn btn-ghost" href="floyd.html" style="margin-top:30px">Meet Floyd &rarr;</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="index.html" aria-label="Relay, home"><img src="relay-mark.png" alt="" width="34" height="34"><span>Relay</span></a>
+      <a href="sophia.html">Sophia</a>
+      <a href="floyd.html">Floyd</a>
+      <a href="api.html">For developers</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <div class="foot-bottom"><span class="copy">tlong7@uw.edu</span><span>&copy; 2026 Relay</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

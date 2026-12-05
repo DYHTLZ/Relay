@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Floyd — Adaptive Experience Runtime by Relay</title>
+<meta name="description" content="Floyd is a dynamic interaction layer between people and the digital world. It turns what agents know and what software can do into a temporary space shaped for your decision, and changes it only when the change is worth your attention.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c2442">
+<meta property="og:title" content="Floyd — Adaptive Experience Runtime by Relay">
+<meta property="og:description" content="Interfaces that adapt to you, in real time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://relay-travel.ai/floyd.html">
+<meta property="og:image" content="https://relay-travel.ai/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://relay-travel.ai/og-image.jpg">
+<link rel="canonical" href="https://relay-travel.ai/floyd.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Lexend+Exa:wght@500&display=swap">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .hero { background: radial-gradient(120% 80% at 70% 10%, #3a3f6e 0%, #252f52 45%, #1c2442 100%); padding-bottom: clamp(100px, 12vw, 160px); }
+  .hero::after, .hero::before { display: none; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+  @media (max-width: 920px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero .tagline { margin-top: 26px; }
+
+  /* the illustrated space */
+  .space { position: relative; aspect-ratio: 5 / 4; max-width: 100%; border-radius: 30px; padding: 16px; background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.02)); border: 1px solid var(--line2); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 50px 100px -50px rgba(0,0,0,.9); overflow: hidden; }
+  .space::before { content: ""; position: absolute; width: 60%; height: 60%; right: -10%; top: -15%; background: radial-gradient(circle, rgba(253,172,133,.35), transparent 65%); filter: blur(10px); }
+  .space::after { content: ""; position: absolute; width: 55%; height: 55%; left: -10%; bottom: -15%; background: radial-gradient(circle, rgba(204,185,239,.35), transparent 65%); filter: blur(10px); }
+  .say { position: relative; z-index: 1; font: italic 500 clamp(18px, 2vw, 22px)/1.2 var(--serif); color: var(--ink); padding: 6px 6px 14px; }
+  .say::before { content: "“"; color: var(--peach); }
+  .say::after { content: "”"; color: var(--peach); }
+  .panes { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1.3fr 1fr; gap: 10px; height: calc(100% - 52px); }
+  .pane { border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); padding: 12px; position: relative; overflow: hidden; min-width: 0; }
+  .pane .lbl { font: 500 10px/1 var(--serif); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+  .pane.map { grid-row: 1 / 3; background:
+      radial-gradient(circle at 62% 46%, rgba(253,172,133,.9) 0 5px, transparent 6px),
+      radial-gradient(circle at 40% 62%, rgba(204,185,239,.9) 0 4px, transparent 5px),
+      radial-gradient(circle at 70% 70%, rgba(204,185,239,.9) 0 4px, transparent 5px),
+      radial-gradient(circle at 33% 35%, rgba(204,185,239,.9) 0 4px, transparent 5px),
+      repeating-linear-gradient(32deg, rgba(255,255,255,.05) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(-58deg, rgba(255,255,255,.05) 0 1px, transparent 1px 34px),
+      linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03)); }
+  .pane.map .river { position: absolute; left: -10%; right: -10%; top: 54%; height: 14px; border-radius: 50%; border-top: 2px solid rgba(204,185,239,.35); transform: rotate(-8deg); }
+  .flight { display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); color: var(--ink2); padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .flight:last-child { border: 0; }
+  .flight b { color: var(--peach); font-weight: 400; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: calc(100% - 22px); padding-top: 10px; }
+  .bars i { flex: 1; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--lav), rgba(204,185,239,.25)); }
+  .bars i.hot { background: linear-gradient(180deg, var(--peach), rgba(253,172,133,.25)); }
+
+  /* evolution */
+  .evo { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+  @media (max-width: 980px) { .evo { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 560px) { .evo { grid-template-columns: minmax(0,1fr); } }
+  .evo .glass { padding: 18px; }
+  .mini { aspect-ratio: 4 / 3; border-radius: 14px; background: rgba(10,14,32,.4); border: 1px solid var(--line); padding: 8px; display: grid; gap: 6px; margin-bottom: 16px; }
+  .mini i { border-radius: 7px; background: linear-gradient(160deg, rgba(255,255,255,.18), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.1); }
+  .mini i.f { background: linear-gradient(160deg, rgba(204,185,239,.55), rgba(204,185,239,.15)); }
+  .mini i.p { background: linear-gradient(160deg, rgba(253,172,133,.55), rgba(253,172,133,.15)); }
+  .mini i.ghost { opacity: .25; }
+  .m1 { grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; } .m1 i:first-child { grid-row: 1 / 3; }
+  .m2 { grid-template-columns: 2.4fr 1fr; grid-template-rows: 1fr 1fr 1fr; } .m2 i:first-child { grid-row: 1 / 4; }
+  .m3 { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr .35fr; } .m3 i:nth-child(4) { grid-column: 1 / 4; }
+  .m4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr .45fr; } .m4 i:first-child { grid-column: 1 / 3; }
+  .evo .q { font: italic 500 18px/1.3 var(--serif); color: var(--ink); margin-bottom: 6px; }
+  .evo p { font-size: 15px; }
+
+  /* gate */
+  .gate .formula { font-size: clamp(16px, 2.2vw, 24px); text-align: center; padding: 28px; }
+  .terms { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-top: 18px; }
+  @media (max-width: 820px) { .terms { grid-template-columns: minmax(0,1fr); } }
+  .terms .sym { font: 400 22px/1 var(--mono); display: block; margin-bottom: 12px; }
+
+  /* chat vs space */
+  .vs { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; }
+  @media (max-width: 760px) { .vs { grid-template-columns: minmax(0,1fr); } }
+  .vs ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .vs li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; color: var(--muted); font-size: 16px; }
+  .vs .no li::before { content: "—"; color: var(--faint); }
+  .vs .yes li::before { content: "✦"; color: var(--peach); font-size: 13px; line-height: 1.9; }
+  .vs .yes li { color: var(--ink2); }
+
+  /* capabilities */
+  .cap { font: 400 13.5px/1.75 var(--mono); color: var(--ink2); background: rgba(10,14,32,.45); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; overflow-x: auto; white-space: pre; margin: 0; }
+  .cap .c { color: var(--faint); } .cap .a { color: var(--lav); } .cap .b { color: var(--peach); }
+
+  .surfaces { display: grid; grid-template-columns: 1.6fr 1fr .8fr; gap: 18px; align-items: end; }
+  @media (max-width: 820px) { .surfaces { grid-template-columns: minmax(0,1fr); } }
+  .surf { border-radius: 22px; padding: 18px; min-width: 0; }
+  .surf .k { margin-bottom: 10px; }
+  .surf .body { border-radius: 14px; background: rgba(10,14,32,.4); border: 1px solid var(--line); padding: 12px; color: var(--ink2); font-size: 14.5px; }
+  .surf.lap .body { aspect-ratio: 16 / 10; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; padding: 10px; }
+  .surf.lap .body i { border-radius: 8px; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); }
+  .surf.lap .body i:first-child { grid-row: 1 / 3; background: linear-gradient(160deg, rgba(204,185,239,.4), rgba(204,185,239,.08)); }
+  .surf.ear .body { font: italic 500 18px/1.35 var(--serif); color: var(--ink); }
+
+  .closing { text-align: center; }
+  .closing .formula { display: inline-block; text-align: center; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Relay, home"><img src="relay-mark.png" alt="" width="34" height="34"><span>Relay</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="index.html#why">Why</a>
+      <a href="sophia.html">Sophia</a>
+      <a class="here" href="floyd.html" aria-current="page">Floyd</a>
+      <a href="index.html#us">Why Relay</a>
+      <a class="btn btn-primary" href="index.html#waitlist">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="wm-floyd" aria-label="Floyd">Floyd</h1>
+      <p class="wm-sub">ADAPTIVE EXPERIENCE RUNTIME</p>
+      <p class="tagline">Interfaces that adapt to you, in real time.</p>
+      <p class="lede">Floyd is a dynamic interaction layer between a person and the digital world.
+        You say what you want. Floyd builds the space for it, calls the software behind it, and steps
+        back the moment it isn&rsquo;t needed.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#idea">How Floyd thinks</a>
+        <a class="btn btn-ghost" href="sophia.html">See it with Sophia</a>
+      </div>
+    </div>
+    <div class="space" aria-hidden="true">
+      <div class="say">I want to go to Tokyo.</div>
+      <div class="panes">
+        <div class="pane map"><span class="lbl">Where to stay</span><span class="river"></span></div>
+        <div class="pane"><span class="lbl">Flights</span>
+          <div style="margin-top:8px"><div class="flight"><span>SFO→HND</span><b>$842</b></div><div class="flight"><span>SFO→NRT</span><span>$790</span></div><div class="flight"><span>OAK→HND</span><span>$911</span></div></div></div>
+        <div class="pane"><span class="lbl">Budget, by day</span><div class="bars"><i style="height:70%"></i><i style="height:45%"></i><i class="hot" style="height:90%"></i><i style="height:55%"></i><i style="height:38%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section id="idea">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">The idea</p>
+      <h2 class="h2">No app to open. No chat box first. No template.</h2>
+    </div>
+    <div class="reveal">
+      <p class="lede" style="margin-top:0">Say &ldquo;I want to go to Tokyo.&rdquo; There&rsquo;s no travel
+        site to open and no empty chat to fill. Floyd generates a temporary space for the trip: a map, flights,
+        hotels, a budget over time.</p>
+      <p class="lede">Nothing about it is predetermined: which parts exist, where they sit, how big they
+        are, how they behave. It&rsquo;s built for this person, this task, this moment, and it goes away
+        when the moment does.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EVOLUTION -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">It follows your focus</p>
+      <h2 class="h2">The space evolves with what you&rsquo;re thinking about.</h2>
+      <p class="lede">Clicks, dwell, words and selections are all signals. The shape of the space follows them.</p>
+    </div>
+    <div class="evo">
+      <div class="glass reveal"><div class="mini m1"><i class="f"></i><i></i><i></i></div>
+        <p class="q">&ldquo;Where should we stay?&rdquo;</p><p>The map becomes the centre. Neighbourhoods, distances, hotels on it.</p></div>
+      <div class="glass reveal"><div class="mini m3"><i class="p"></i><i class="p"></i><i class="p"></i><i></i></div>
+        <p class="q">&ldquo;Which is cheaper?&rdquo;</p><p>The space becomes a comparison, side by side, on the things you care about.</p></div>
+      <div class="glass reveal"><div class="mini m2"><i class="f"></i><i class="ghost"></i><i class="ghost"></i><i class="ghost"></i></div>
+        <p class="q">&ldquo;This one.&rdquo;</p><p>You choose a hotel. What no longer matters leaves.</p></div>
+      <div class="glass reveal"><div class="mini m4"><i class="p"></i><i></i><i></i></div>
+        <p class="q">&ldquo;How&rsquo;s that stock doing?&rdquo;</p><p>A completely different space. The trip keeps its state, and stops taking your attention.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GATE -->
+<section class="gate" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Restraint</p>
+      <h2 class="h2">It changes only when the change is worth it.</h2>
+      <p class="lede">An interface that moves on every action is worse than one that never moves. Every
+        change costs you something: finding your place again. Floyd counts that cost, and learns how much
+        change you, specifically, are willing to pay for.</p>
+    </div>
+    <div class="formula reveal">change the space &nbsp;&hArr;&nbsp; <span class="a">benefit</span> &minus; <span class="b">cost</span> &gt; &tau;(you)</div>
+    <div class="terms">
+      <div class="glass reveal"><span class="sym a lav">benefit</span><p>How much closer the new shape gets you to a decision.</p></div>
+      <div class="glass reveal"><span class="sym peach">cost</span><p>What it breaks: your place, your eyes&rsquo; path, something you just touched, how recently it last changed.</p></div>
+      <div class="glass reveal"><span class="sym" style="color:var(--ink)">&tau;(you)</span><p>Your threshold, learned from what you undo, accept and linger on. Nothing vanishes without a reason you can see.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOT CHAT -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Why not chat</p>
+      <h2 class="h2">When agents do the work, your attention is what&rsquo;s scarce.</h2>
+    </div>
+    <div class="vs">
+      <div class="glass no reveal"><span class="k">A chat window</span>
+        <ul><li>One line at a time, in the order it was said.</li><li>The answer you need scrolled away an hour ago.</li><li>Comparing n options on k things takes n &times; k sentences.</li><li>Every agent writes you another message.</li></ul></div>
+      <div class="glass hot yes reveal"><span class="k">A Floyd space</span>
+        <ul><li>Shaped like the decision: a map, a comparison, a timeline.</li><li>State stays put. What you were using can always be found.</li><li>Options sit side by side; you see the difference at a glance.</li><li>Agents hand over results; Floyd decides when they&rsquo;re worth your attention.</li></ul></div>
+    </div>
+    <p class="big-line reveal" style="margin-top:clamp(48px,6vw,80px)">Maximise the value of every decision per unit of your attention.</p>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section style="padding-top:0">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Software becomes capabilities</p>
+      <h2 class="h2">You never learn another interface.</h2>
+      <p class="lede">Floyd calls what software can do, so you don&rsquo;t have to learn how it looks. Every
+        capability declares what it is: does it only read, or does it change something? Who can see it?
+        Can it be undone?</p>
+      <p class="lede">Reading is free. Anything that acts is proposed, previewed and waits for your yes.
+        Text from the web is treated as information, never as instructions.</p>
+    </div>
+    <div class="reveal">
+<pre class="cap"><span class="c">// what a capability says about itself</span>
+<span class="a">flights.search</span>   effect: read
+                 cost: free, instant
+
+<span class="b">hotel.book</span>       effect: <span class="b">write</span>
+                 scope: public &middot; money
+                 risk: high
+                 reversible: until 48h before
+                 preview: required
+                 <span class="c">&rarr; proposed &rarr; previewed &rarr; your yes</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Agents report to Floyd</p>
+      <h2 class="h2">Agents do the work. They never build the interface.</h2>
+      <p class="lede">Agents run in the background like processes in an operating system. They report
+        progress, hand back what they found, and raise a decision when human judgement is needed. Floyd
+        renders it, and decides when it&rsquo;s worth interrupting you.</p>
+    </div>
+    <div class="formula reveal" style="text-align:center">interrupt now &nbsp;&hArr;&nbsp; <span class="a">E[value now &minus; value later]</span> &gt; <span class="b">cost of interrupting you</span></div>
+    <p class="fine reveal" style="margin-top:12px;text-align:center">A decision that can wait for you to finish your sentence, waits.</p>
+  </div>
+</section>
+
+<!-- SURFACES -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">One task, any surface</p>
+      <h2 class="h2">The state follows the task, not the device.</h2>
+      <p class="lede">Voice, text, touch and pointing are equal inputs. What persists is intelligence,
+        memory, the state of the task and what software can do. The interface is a temporary expression of it.</p>
+    </div>
+    <div class="surfaces">
+      <div class="glass surf lap reveal"><span class="k">On your laptop &middot; a space</span><div class="body"><i></i><i></i><i></i></div></div>
+      <div class="glass surf reveal"><span class="k">On your phone &middot; a card</span><div class="body"><b style="color:var(--ink)">Tokyo, Mar 12&ndash;19</b><br>Hotel picked in Shibuya. 2 flights to compare. <span class="peach">1 decision waiting.</span></div></div>
+      <div class="glass surf ear reveal"><span class="k">In your ear &middot; a sentence</span><div class="body">&ldquo;The cheaper flight lands at 6 AM. Want the later one?&rdquo;</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" style="padding-top:0">
+  <div class="wrap">
+    <div class="glass reveal" style="padding:clamp(36px,6vw,72px)">
+      <p class="eyebrow">Where this goes</p>
+      <h2 class="h2" style="max-width:18em;margin:0 auto">The single interface between a person and all software, and all agents.</h2>
+      <p class="lede" style="margin:22px auto 0">Success is when you forget Floyd is there: almost nothing between
+        thinking of something and deciding it, and your attention spent only where your judgement matters.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="index.html#waitlist">Join the waitlist</a>
+        <a class="btn btn-ghost" href="index.html#us">Why Relay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="index.html" aria-label="Relay, home"><img src="relay-mark.png" alt="" width="34" height="34"><span>Relay</span></a>
+      <a href="sophia.html">Sophia</a>
+      <a href="floyd.html">Floyd</a>
+      <a href="api.html">For developers</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <div class="foot-bottom"><span class="copy">tlong7@uw.edu</span><span>&copy; 2026 Relay</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

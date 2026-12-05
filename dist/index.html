@@ -2,41 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relay — the shared AI agent for group travel</title>
-<meta name="description" content="Text Relay where your group wants to go, then share your trip code with your friends. Relay asks everyone what they actually want in private, sends two or three options to vote on, then books each person's trip. Stop being the group's travel agent.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Relay — say what you want, not where it lives</title>
+<meta name="description" content="Relay builds the layer between people and software: Sophia, an AI agent that does the work, and Floyd, an interface that shows you only what needs you. We start with travel.">
 <link rel="icon" href="favicon.png" type="image/png">
-<meta property="og:title" content="Relay — the shared AI agent for group travel">
-<meta property="og:description" content="Five people, twenty messages, still no dates. Text Relay: it closes the decision, then books the trip.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c2442">
+<meta property="og:title" content="Relay — say what you want, not where it lives">
+<meta property="og:description" content="Sophia does the work. Floyd shows you only what needs you. We start with travel.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://relay-travel.ai/">
-<meta property="og:image" content="https://relay-travel.ai/og-image.png">
+<meta property="og:image" content="https://relay-travel.ai/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Relay — stop being your group chat’s travel agent.">
+<meta property="og:image:alt" content="Sophia, Travel AI Agent, powered by Floyd, Adaptive Experience Runtime.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://relay-travel.ai/og-image.png">
+<meta name="twitter:image" content="https://relay-travel.ai/og-image.jpg">
 <link rel="canonical" href="https://relay-travel.ai/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="relay.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Lexend+Exa:wght@500&display=swap">
+<link rel="stylesheet" href="brand.css">
 <script async src="https://floyd.relay-travel.ai/floyd/0.1.0/floyd.js"
   integrity="sha384-mcrBE8cPfeEIM4oM5/0Cn6bDwvf53MTDTUx7HfzdBpAgQ37pJ0o0gbTyoc1qqppc" crossorigin="anonymous" data-site="RELAY-TRVL"></script>
+<style>
+  .hero h1 { max-width: 12em; }
+  .hero .eyebrow { color: var(--ink2); }
+
+  .stack { display: grid; gap: 14px; margin-top: 34px; }
+  .tabs-mess { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tabs-mess span { font-size: 13.5px; padding: 7px 12px; border-radius: 10px 10px 4px 4px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .tabs-mess span:nth-child(3n) { transform: translateY(4px); }
+  .tabs-mess span:nth-child(4n) { opacity: .7; }
+
+  .missing { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; }
+  @media (max-width: 760px) { .missing { grid-template-columns: minmax(0,1fr); } }
+  .missing .n { font: 400 13px/1 var(--mono); color: var(--peach); display: block; margin-bottom: 16px; }
+
+  .duo { padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: clamp(20px, 4vw, 56px); align-items: start; }
+  .duo .side { min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .duo .side .wm-sophia { font-size: clamp(60px, 7vw, 96px); }
+  .duo .side .wm-floyd { font-size: clamp(52px, 6.2vw, 86px); margin-top: 6px; }
+  .duo .wm-sub { letter-spacing: .22em; font-size: 15px; }
+  .duo .side .tagline { margin-top: 22px; font-size: clamp(20px, 2vw, 25px); }
+  .duo .side p.desc { color: var(--muted); font-size: 16px; margin-top: 18px; max-width: 26em; }
+  .duo .side .btn { margin-top: 24px; }
+  .duo .mid { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 30px; }
+  .duo .mid::before, .duo .mid::after { content: ""; width: 1px; flex: 0 0 70px; background: linear-gradient(180deg, transparent, var(--line2), transparent); }
+  .duo .mid span { font: italic 500 15px/1 var(--serif); letter-spacing: .22em; color: var(--ink2); white-space: nowrap; }
+  @media (max-width: 860px) {
+    .duo { grid-template-columns: minmax(0,1fr); }
+    .duo .mid { flex-direction: row; padding: 0; justify-content: center; }
+    .duo .mid::before, .duo .mid::after { width: 60px; height: 1px; flex: 0 0 60px; background: linear-gradient(90deg, transparent, var(--line2), transparent); }
+  }
+  .duo-foot { text-align: center; margin-top: 30px; color: var(--muted); }
+
+  .travel { background: linear-gradient(180deg, var(--sky0), #1f2848 50%, var(--sky0)); }
+  .travel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .travel li { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 10px; color: var(--ink2); }
+  .travel li::before { content: "✦"; color: var(--peach); font-size: 14px; line-height: 1.75; }
+  .glass .quote { font: italic 500 clamp(26px, 3vw, 38px)/1.25 var(--serif); color: var(--ink); margin: 0 0 18px; }
+
+  .compound { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .compound span { padding: 9px 15px; border-radius: 999px; font-size: 14.5px; color: var(--ink); background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); border: 1px solid var(--line2); }
+
+  #waitlist { background: linear-gradient(180deg, var(--sky0), #1d2546); }
+  .wl { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+  @media (max-width: 900px) { .wl { grid-template-columns: minmax(0,1fr); } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Relay — home">
-      <img class="light-only" src="wordmark-ink.png" alt="Relay" width="223" height="44">
-      <img class="dark-only" src="wordmark-paper.png" alt="Relay" width="224" height="44">
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#private">Privacy by design</a>
-      <a href="#roadmap">Where this goes</a>
+    <a class="brand" href="index.html" aria-label="Relay, home"><img src="relay-mark.png" alt="" width="34" height="34"><span>Relay</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#why">Why</a>
+      <a href="sophia.html">Sophia</a>
+      <a href="floyd.html">Floyd</a>
+      <a href="#us">Why Relay</a>
       <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
     </nav>
   </div>
@@ -44,258 +90,198 @@
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
+<!-- HERO -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="pill"><span class="dot"></span> Early prototype · onboarding our first groups</p>
-      <h1 class="h1">Stop being your group chat&rsquo;s travel agent.</h1>
-      <p class="lede" style="margin-top:20px">
-        Text Relay where you want to go, then share your trip code with your friends. Relay asks each
-        person what they actually want in private, sends two or three real options everyone
-        votes on, then books each person&rsquo;s trip. No spreadsheet. No chasing four people for dates.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="#waitlist">Join the waitlist</a>
-        <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
-      </div>
-      <p class="fine hero-note">Works over iMessage. Nothing to download.</p>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Relay</p>
+    <h1 class="h1">Say what you want.<br><span class="serif-i lav" style="font-weight:500;letter-spacing:-0.01em">Not where it lives.</span></h1>
+    <p class="lede">Relay builds the layer between people and software: an agent that does the work,
+      and an interface that shows you only what needs you. We start with the hardest everyday
+      job we know, travel.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#products">Meet Sophia and Floyd</a>
+      <a class="btn btn-ghost" href="#why">Why we&rsquo;re building this</a>
     </div>
-
-    <figure class="phone-figure">
-    <div class="phone" role="img" aria-label="An example of the experience we are building: a private iMessage conversation with Relay: it sends three hotel options with trade-offs, the traveller votes by replying with a number, and books by replying book it.">
-      <div class="phone-top">
-        <div class="avatars" aria-hidden="true">
-          <span>R</span>
-        </div>
-        <b>Relay</b>
-        <span class="count">Japan 2027 &middot; 5 people</span>
-      </div>
-      <div class="thread">
-        <div class="msg relay">
-          <span class="who">Relay</span>
-          Everyone&rsquo;s answered. Dec 21&ndash;27 is the only week that clears all five calendars.
-          Three places to stay &mdash; reply with a number.
-          <div class="opt"><b>1 &middot; Shibuya</b><span class="tag">$205 &middot; 3 want it</span></div>
-          <div class="opt"><b>2 &middot; Asakusa</b><span class="tag win">$143 &middot; fits every budget</span></div>
-          <div class="opt"><b>3 &middot; Shinjuku</b><span class="tag">$182 &middot; best transit</span></div>
-          For you: only 2 keeps you under your $1,500.
-        </div>
-        <div class="msg me">2</div>
-        <div class="msg relay"><span class="who">Relay</span>
-          Got it. That&rsquo;s 4 of 5 &mdash; I&rsquo;ll close the vote at 9pm either way.</div>
-        <div class="msg relay"><span class="who">Relay</span>
-          Asakusa it is. Reply &ldquo;book it&rdquo; and we&rsquo;ll book your flight and hotel.</div>
-        <div class="msg me">book it</div>
-      </div>
-    </div>
-    <figcaption class="fine phone-caption">An example of the experience we&rsquo;re building.</figcaption>
-    </figure>
   </div>
 </section>
 
-<!-- ============ THE PAIN ============ -->
-<section class="panel" id="why">
+<!-- PROBLEM -->
+<section id="why">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Why this exists</p>
+      <h2 class="h2">Right now, <span class="serif-i lav" style="font-weight:500">you</span> are the integration layer.</h2>
+      <p class="lede">Anything you want done is spread across apps that don&rsquo;t talk to each other.
+        You open the tabs, retype the dates, copy the price, screenshot it to the group, and keep
+        the whole plan in your head. Each app is easy on its own. The cost is the sum.</p>
+      <div class="formula" aria-label="Cost of software equals the sum of learning each interface plus the sum of navigating from intent to screens">
+        cost = <span class="a">&Sigma; learn</span>(each interface) + <span class="b">&Sigma; navigate</span>(intent &rarr; screens)
+      </div>
+      <p class="fine" style="margin-top:12px">And it grows with every app you add.</p>
+    </div>
+    <div class="glass reveal" aria-hidden="true">
+      <span class="k">One weekend trip, today</span>
+      <div class="tabs-mess">
+        <span>Flights &middot; SEA&rarr;LAX</span><span>Hotel A</span><span>Hotel B (cheaper?)</span><span>Map</span>
+        <span>Group chat (214)</span><span>Budget sheet</span><span>Reviews</span><span>Calendar</span>
+        <span>Airline app</span><span>Hotel app</span><span>Split the cost</span><span>Notes</span>
+        <span>DM: &ldquo;which dates again?&rdquo;</span><span>Price alert</span>
+      </div>
+      <p style="margin-top:22px">Fourteen surfaces, and the only thing connecting them is one tired person.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHIFT -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Group trips shouldn&rsquo;t run on a group chat and a spreadsheet.</p>
-      <h2 class="h2">A group chat, a spreadsheet, and one exhausted organiser.</h2>
-      <p class="lede">
-        Every AI travel product makes the planning faster. None of them take the organiser
-        out of the middle. The hard part was never finding a flight &mdash; it was getting
-        five people to agree on one, and keeping track of who said yes to what.
-      </p>
+    <div class="section-head reveal">
+      <p class="eyebrow">What changed</p>
+      <h2 class="h2">AI can do the work now. Two things are still missing.</h2>
+      <p class="lede">Software is becoming something an agent can call. That moves you from operator
+        to supervisor. But neither half of that is built yet.</p>
+    </div>
+    <div class="missing">
+      <div class="glass reveal">
+        <span class="n">01 &middot; AN AGENT THAT FINISHES</span>
+        <h3 class="h3">Most AI stops at a suggestion.</h3>
+        <p>Or it books one thing for one person and walks away. Real jobs involve several people with
+          private constraints, real money, and plans that change after they&rsquo;re made. Someone has
+          to carry it all the way through.</p>
+      </div>
+      <div class="glass reveal">
+        <span class="n">02 &middot; A WAY TO SUPERVISE IT</span>
+        <h3 class="h3">Chat is the wrong shape.</h3>
+        <p>When agents do the work, your attention becomes the scarce part. A chat window is linear,
+          scrolls away, and makes you read twenty sentences to compare four options on five things.
+          You need a space built for the decision, not a transcript.</p>
+      </div>
+    </div>
+    <p class="big-line reveal" style="margin-top:clamp(56px,7vw,90px)">So we&rsquo;re building both halves, together.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="padding-top:0">
+  <div class="wrap">
+    <div class="glass duo reveal">
+      <div class="side">
+        <p class="wm-sophia" aria-label="Sophia">Sophia<span class="spark" aria-hidden="true">✦</span></p>
+        <p class="wm-sub">TRAVEL AI AGENT</p>
+        <p class="tagline">Your travel companion,<br>from ideas to tickets.</p>
+        <p class="desc">Text Sophia where you want to go. She asks each person what they want in private,
+          finds real options that work for everyone, runs the vote, books each trip, and keeps managing
+          it when plans change.</p>
+        <a class="btn btn-ghost" href="sophia.html">Meet Sophia &rarr;</a>
+      </div>
+      <div class="mid" aria-hidden="true"><span>Powered by</span></div>
+      <div class="side">
+        <p class="wm-floyd" aria-label="Floyd">Floyd</p>
+        <p class="wm-sub">ADAPTIVE EXPERIENCE RUNTIME</p>
+        <p class="tagline">Interfaces that adapt<br>to you, in real time.</p>
+        <p class="desc">Floyd turns what agents know and what software can do into a temporary space
+          shaped for the decision in front of you, and changes it only when the change is worth your
+          attention.</p>
+        <a class="btn btn-ghost" href="floyd.html">Meet Floyd &rarr;</a>
+      </div>
+    </div>
+    <p class="duo-foot reveal">Sophia does the work. Floyd decides what you need to see.</p>
+  </div>
+</section>
+
+<!-- BELIEFS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we believe</p>
+      <h2 class="h2">The best interface is the one you forget is there.</h2>
     </div>
     <div class="grid g4">
-      <div class="card"><h3 class="h3">Five people</h3><p>Five sets of constraints, and most of them never said the real one out loud.</p></div>
-      <div class="card"><h3 class="h3">Twenty messages</h3><p>The dates get re-litigated every time someone scrolls up and misses a reply.</p></div>
-      <div class="card"><h3 class="h3">One spreadsheet</h3><p>Built by the organiser, read by nobody, out of date by Tuesday.</p></div>
-      <div class="card"><h3 class="h3">No decision</h3><p>The fare moves, the room goes, and the thread starts again from the top.</p></div>
+      <div class="glass reveal"><span class="k">Restraint</span><h3 class="h3">Quiet is the feature.</h3>
+        <p>Most of the intelligence goes into what not to show and when not to interrupt.</p></div>
+      <div class="glass reveal"><span class="k">Authority</span><h3 class="h3">You keep the final say.</h3>
+        <p>Reading is free. Acting needs your yes, a preview first, and an undo wherever possible.</p></div>
+      <div class="glass reveal"><span class="k">Memory</span><h3 class="h3">It learns how you decide.</h3>
+        <p>Two people doing the same task should see different things. It gets closer to you with use.</p></div>
+      <div class="glass reveal"><span class="k">Impermanence</span><h3 class="h3">The screen is temporary.</h3>
+        <p>What lasts is your intent, your memory and the state of the task. The interface is just how it shows up right now.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ HOW IT WORKS ============ -->
-<section id="how">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">How it works</p>
-      <h2 class="h2">Five steps, all by text.</h2>
-      <p class="lede">There is no app to install and nothing for anyone to join.
-        Relay is a number you text.</p>
+<!-- WHY TRAVEL -->
+<section class="travel">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Why travel first</p>
+      <h2 class="h2">If it works for a group trip, it works for most things.</h2>
+      <p class="lede">Travel is the hardest everyday transaction. We chose it on purpose.</p>
     </div>
-    <ol class="steps">
-      <li class="step">
-        <div class="step-n">1</div>
-        <div><h3 class="h3">Text Relay the trip</h3>
-        <p>The organiser texts where and when, then shares the trip code with friends. Relay opens a
-           trip &mdash; a shared object that outlives any single message.</p></div>
-      </li>
-      <li class="step">
-        <div class="step-n">2</div>
-        <div><h3 class="h3">It asks everyone privately</h3>
-        <p>Relay messages each traveller one-to-one: where you&rsquo;re flying from, your real
-           budget, the dates that genuinely don&rsquo;t work. Nobody else sees your answers,
-           not even the organiser.</p></div>
-      </li>
-      <li class="step">
-        <div class="step-n">3</div>
-        <div><h3 class="h3">It sends two or three options</h3>
-        <p>Not twenty hotels. Two or three real choices, each with a photo of the hotel and
-           the trade-off named out loud &mdash; what it costs, who it suits, who it doesn&rsquo;t.
-           Each person also sees what every option means for their own budget.</p></div>
-      </li>
-      <li class="step">
-        <div class="step-n">4</div>
-        <div><h3 class="h3">Everyone votes by replying</h3>
-        <p>&ldquo;2&rdquo;. That&rsquo;s the whole interaction. The vote closes on a majority, when
-           everyone has voted, or at the organiser&rsquo;s deadline, and Relay nudges anyone who
-           hasn&rsquo;t answered &mdash; privately, not in front of everyone.</p></div>
-      </li>
-      <li class="step">
-        <div class="step-n">5</div>
-        <div><h3 class="h3">It books the trip</h3>
-        <p>Reply &ldquo;book it&rdquo; and our team books your flight and hotel by hand: you get a
-           quote and a secure payment link, and paying is booking. If dates change or a flight is
-           cancelled, Relay takes it back to the organiser and re-plans.</p></div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ PRIVATE INPUTS ============ -->
-<section class="panel" id="private">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Why people answer honestly</p>
-      <h2 class="h2">Private inputs, one shared outcome.</h2>
-      <p class="lede">
-        People don&rsquo;t say &ldquo;$1,500 is my actual ceiling&rdquo; in a group chat with their friends.
-        They say it to Relay. The group only ever sees the conclusion. Relay remembers your home
-        airport and seat for next time &mdash; text &ldquo;what do you know about me&rdquo; to see it,
-        or &ldquo;forget my birthday&rdquo; to delete it.
-      </p>
-    </div>
-    <div class="split">
-      <div class="card">
-        <h3 class="h3">Told to Relay, not to the group</h3>
-        <div class="rows">
-          <div class="row"><b>Sarah</b><span>Dec 21&ndash;27 is a hard wall</span></div>
-          <div class="row"><b>Alex</b><span>$1,500 is real, not aspirational</span></div>
-          <div class="row"><b>Jordan</b><span>Could leave Dec 20, would rather not</span></div>
-          <div class="row"><b>Kevin</b><span>Will pay up for the hotel</span></div>
-          <div class="row"><b>Emily</b><span>Vegetarian, dates flexible</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <h3 class="h3">What everyone sees</h3>
-        <p style="color:var(--panel-ink);font-size:16.5px;margin-top:10px">
-          Dec 21&ndash;27 works for everyone. Leaving Dec 20 would save $110 each,
-          but fits one person worse.
-        </p>
-        <p class="fine" style="margin-top:16px">
-          Nobody had to say whose constraint it was. No organiser had to become the router.
-        </p>
-      </div>
+    <div class="glass reveal">
+      <ul>
+        <li>Dozens of suppliers that share nothing with each other.</li>
+        <li>Several people, each with constraints they won&rsquo;t say in the group chat.</li>
+        <li>Real money, on real cards, that has to match what was agreed.</li>
+        <li>A plan that keeps changing after it&rsquo;s booked.</li>
+      </ul>
+      <p class="quote" style="margin-top:26px">&ldquo;Payment succeeded&rdquo; doesn&rsquo;t mean the trip happened.</p>
+      <p class="fine">A single successful click proves nothing. The job is done when every person is actually going.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ VISION ============ -->
-<section id="vision">
+<!-- WHY US -->
+<section id="us">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Where this is going</p>
-      <h2 class="h2">Relay is built to disappear.</h2>
-      <p class="lede">The goal is travel with no app, no forms, no tabs.</p>
+    <div class="section-head reveal">
+      <p class="eyebrow">Why Relay</p>
+      <h2 class="h2">This has to be built from both ends at once.</h2>
+      <p class="lede">An interface for supervising agents can&rsquo;t be designed on demos, and an agent
+        is useless if nobody trusts it with real work. We build them as one system.</p>
     </div>
-    <div class="grid g2">
-      <div class="card">
-        <h3 class="h3">Alone</h3>
-        <p>Text or voice-note it once (&ldquo;Flying to SF Friday, back Monday, no red-eyes,
-           aisle seat&rdquo;), and the options come back for you to verify.</p>
+    <div class="grid g3">
+      <div class="glass reveal">
+        <span class="k">One system</span>
+        <h3 class="h3">The agent and the interface share one language.</h3>
+        <p>Sophia&rsquo;s results are structured data, not paragraphs: options, approvals, decisions,
+          who pays what. Floyd renders that same data as a space on your laptop, a card on your phone,
+          or one sentence in your ear.</p>
       </div>
-      <div class="card">
-        <h3 class="h3">With a group</h3>
-        <p>Everyone says what they want and what they can&rsquo;t do, Relay keeps track of each
-           person&rsquo;s constraints, and the group verifies once.</p>
+      <div class="glass reveal">
+        <span class="k">Trust</span>
+        <h3 class="h3">Built from the transaction up.</h3>
+        <p>We started Relay by checking that what a customer agreed to, what was charged and what the
+          supplier confirmed actually match. That habit runs through everything: preview before action,
+          consent, undo, and a record of what happened.</p>
       </div>
-      <div class="card">
-        <h3 class="h3">On your own accounts</h3>
-        <p>Other AI agents book from one marketplace. Relay is built to book on your own airline
-           and hotel loyalty accounts, so you keep your points and perks.</p>
-      </div>
-      <div class="card">
-        <h3 class="h3">It keeps managing the trip</h3>
-        <p>When plans change, it reprices and rebooks. Other AI books a trip and stops. Relay
-           manages the whole trip.</p>
+      <div class="glass hot reveal">
+        <span class="k">What compounds</span>
+        <h3 class="h3">Generating screens gets cheaper every year. These don&rsquo;t.</h3>
+        <div class="compound"><span>Memory of each person</span><span>A map of what software can do</span><span>Earned trust</span></div>
       </div>
     </div>
-    <p class="fine" style="margin-top:20px"><strong>Today Relay is an early prototype.</strong>
-       This is what we&rsquo;re building toward.</p>
+    <p class="fine reveal" style="margin-top:34px">Relay is founded by Tianqin Long and Yu Duan.</p>
   </div>
 </section>
 
-<!-- ============ ROADMAP + TEAM ============ -->
-<section id="roadmap">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Where this goes</p>
-      <h2 class="h2">From planning a trip to managing it.</h2>
-      <p class="lede">
-        Each version runs on the state the last one created. Coordination first, because
-        without a real shared trip there is nothing to monitor later.
-      </p>
-    </div>
-    <div class="road">
-      <div class="card now"><span class="v">V1 &middot; now</span><h3 class="h3">Coordinate</h3>
-        <p>Understand each traveller, help the group decide, and book it for them by hand.</p></div>
-      <div class="card"><span class="v">V2</span><h3 class="h3">Execute</h3>
-        <p>Book automatically instead of by hand, and hold the shared trip state.</p></div>
-      <div class="card"><span class="v">V3</span><h3 class="h3">Monitor</h3>
-        <p>Track reservations, prices, schedules and what depends on what.</p></div>
-      <div class="card"><span class="v">V4</span><h3 class="h3">Adapt</h3>
-        <p>Handle disruptions, coordinate approvals, execute the fix.</p></div>
-    </div>
-
-    <div class="grid g2" style="margin-top:28px">
-      <div class="card">
-        <h3 class="h3">What it costs</h3>
-        <p>Free for our first groups. After that we expect a Trip Pass of
-           about <strong>$39 per trip</strong> &mdash; the organiser pays, or the group splits it
-           for roughly $8 each. Not a monthly subscription; you don&rsquo;t travel monthly.</p>
-      </div>
-      <div class="card">
-        <h3 class="h3">Who&rsquo;s building it</h3>
-        <p>Tianqin Long and Yu Duan, two co-founders building Relay part-time while studying
-           at UW and UIUC. We&rsquo;re measuring ourselves on one thing this quarter: whether a
-           stalled decision closes in hours instead of a week.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WAITLIST ============ -->
-<section id="waitlist" style="background:var(--sunk)">
-  <div class="wrap">
-    <div class="section-head">
+<!-- WAITLIST -->
+<section id="waitlist">
+  <div class="wrap wl">
+    <div class="reveal">
       <p class="eyebrow">Join the waitlist</p>
       <h2 class="h2">Got a trip that&rsquo;s been &ldquo;happening&rdquo; since June?</h2>
-      <p class="lede">
-        We&rsquo;re onboarding a small number of real groups right now &mdash; 4 to 8 people,
-        travelling within 90 days, already arguing in a thread. Tell us about yours and
-        we&rsquo;ll set it up with you personally.
-      </p>
+      <p class="lede">We&rsquo;re working closely with a small number of groups: four to eight people,
+        travelling within 90 days, already arguing in a thread. Tell us about yours and we&rsquo;ll set
+        Sophia up with you personally.</p>
     </div>
 
-    <div class="form-wrap">
+    <div class="glass form-wrap reveal">
       <form id="wl-form" novalidate>
         <div class="field">
           <label for="wl-email">Email <span class="hint">&mdash; required</span></label>
-          <input type="email" id="wl-email" name="email" autocomplete="email"
-                 placeholder="you@example.com" required>
+          <input type="email" id="wl-email" name="email" autocomplete="email" placeholder="you@example.com" required>
         </div>
-
         <div class="two">
           <div class="field">
             <label for="wl-name">Your name</label>
@@ -306,18 +292,16 @@
             <input type="number" id="wl-size" name="group_size" min="2" max="60" placeholder="e.g. 5">
           </div>
         </div>
-
         <div class="field">
-          <label id="lbl-app">Which app does your group text on? <span class="hint">&mdash; Relay works over iMessage today, so everyone needs an iPhone</span></label>
+          <span id="lbl-app">Which app does your group text on? <span class="hint">&mdash; Sophia works over iMessage; friends on Android follow along on the trip&rsquo;s web page</span></span>
           <div class="choices" role="radiogroup" aria-labelledby="lbl-app">
             <label class="choice"><input type="radio" name="chat_app" value="imessage"><span>iMessage</span></label>
             <label class="choice"><input type="radio" name="chat_app" value="whatsapp"><span>WhatsApp</span></label>
             <label class="choice"><input type="radio" name="chat_app" value="other"><span>Something else</span></label>
           </div>
         </div>
-
         <div class="field">
-          <label id="lbl-when">When&rsquo;s the trip?</label>
+          <span id="lbl-when">When&rsquo;s the trip?</span>
           <div class="choices" role="radiogroup" aria-labelledby="lbl-when">
             <label class="choice"><input type="radio" name="trip_window" value="30d"><span>Next 30 days</span></label>
             <label class="choice"><input type="radio" name="trip_window" value="1to3m"><span>1&ndash;3 months</span></label>
@@ -325,31 +309,19 @@
             <label class="choice"><input type="radio" name="trip_window" value="none"><span>No trip yet</span></label>
           </div>
         </div>
-
         <div class="field">
-          <label for="wl-note">What&rsquo;s the trip, and what&rsquo;s stuck?
-            <span class="hint">&mdash; optional, helps us pick who to onboard first</span></label>
-          <textarea id="wl-note" name="note" maxlength="2000"
-            placeholder="Five of us, Japan in December, nobody can agree on dates&hellip;"></textarea>
+          <label for="wl-note">What&rsquo;s the trip, and what&rsquo;s stuck? <span class="hint">&mdash; optional</span></label>
+          <textarea id="wl-note" name="note" maxlength="2000" placeholder="Five of us, Japan in December, nobody can agree on dates&hellip;"></textarea>
         </div>
-
-        <button class="btn btn-primary btn-lg" type="submit" id="wl-submit" style="width:100%">
-          Join the waitlist
-        </button>
+        <button class="btn btn-primary" type="submit" id="wl-submit" style="width:100%">Join the waitlist</button>
         <p class="form-msg" id="wl-msg" role="status" aria-live="polite"></p>
-        <p class="fine" style="margin-top:14px">
-          We&rsquo;ll only email you about Relay. No list sharing, unsubscribe any time.
-          See our <a href="privacy.html">privacy notice</a>.
-        </p>
+        <p class="fine" style="margin-top:14px">We&rsquo;ll only email you about Relay. No list sharing, unsubscribe any time.
+          See our <a href="privacy.html">privacy notice</a>.</p>
       </form>
-
       <div class="done" id="wl-done" role="status" aria-live="polite">
         <h3 class="h3">You&rsquo;re on the list.</h3>
-        <p class="muted">We read every one of these. If your trip is inside 90 days you&rsquo;ll
-          probably hear from us this week &mdash; we onboard groups by hand right now.</p>
-        <p class="fine" style="margin-top:16px">
-          Know another organiser in the same situation? Send them
-          <a href="https://relay-travel.ai">relay-travel.ai</a>.</p>
+        <p>We read every one of these. If your trip is inside 90 days you&rsquo;ll probably hear from us this week.</p>
+        <p class="fine" style="margin-top:16px">Know another organiser in the same spot? Send them relay-travel.ai.</p>
       </div>
     </div>
   </div>
@@ -358,27 +330,21 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <a class="brand" href="/" aria-label="Relay — home">
-      <img class="light-only" src="wordmark-ink.png" alt="Relay" width="223" height="44" style="height:19px">
-      <img class="dark-only" src="wordmark-paper.png" alt="Relay" width="224" height="44" style="height:19px">
-    </a>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
-    <a href="api.html">For developers</a>
-    <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a>
-    <span class="right">&copy; 2026 Relay</span>
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="index.html" aria-label="Relay, home"><img src="relay-mark.png" alt="" width="34" height="34"><span>Relay</span></a>
+      <a href="sophia.html">Sophia</a>
+      <a href="floyd.html">Floyd</a>
+      <a href="api.html">For developers</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <div class="foot-bottom"><span class="copy">tlong7@uw.edu</span><span>&copy; 2026 Relay</span></div>
   </div>
 </footer>
 
 <script src="config.js"></script>
 <script src="waitlist.js"></script>
-<script>
-(function(){
-  var nav=document.getElementById('nav');
-  var onScroll=function(){ nav.classList.toggle('stuck', window.scrollY>8); };
-  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
