@@ -2,130 +2,179 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy — Relay</title>
-<meta name="description" content="What Relay stores when you plan or book a trip by text, what stays private between you and Relay, who processes it, and how to delete it.">
+<meta name="description" content="What Sophia, Relay's travel agent, stores when you plan or book a trip by text, what stays private between you and Sophia, who processes it, and how to delete it.">
 <link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c2442">
+<link rel="canonical" href="https://relay-travel.ai/privacy.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="relay.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Lexend+Exa:wght@500&display=swap">
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap nav-in">
-  <a class="brand" href="/" aria-label="Relay — home">
-    <img class="light-only" src="wordmark-ink.png" alt="Relay" width="223" height="44">
-    <img class="dark-only" src="wordmark-paper.png" alt="Relay" width="224" height="44">
-  </a>
-  <nav class="nav-links" aria-label="Main"><a class="btn btn-ghost" href="/">Back to site</a></nav>
-</div></header>
 
-<main id="main"><section><div class="wrap doc">
-  <p class="eyebrow">Privacy</p>
-  <h1 class="h2">What Relay sees, and what it keeps to itself.</h1>
-  <p class="fine" style="margin-top:12px">Last updated 27 October 2026. Relay is an early prototype
-     run by its two co-founders; this notice describes what we actually do today, and we will
-     update it before we do anything else.</p>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Relay, home"><img src="relay-mark.png" alt="" width="34" height="34"><span>Relay</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="index.html#why">Why</a>
+      <a href="sophia.html">Sophia</a>
+      <a href="floyd.html">Floyd</a>
+      <a href="index.html#us">Why Relay</a>
+      <a class="btn btn-primary" href="index.html#waitlist">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
 
-  <h2>The short version</h2>
-  <p>Relay is a travel agent you text. What you tell Relay in your conversation with it is
-     <strong>never shown to anyone else on the trip</strong>, including the organiser. Everyone
-     sees the options and the outcome, not whose answer produced them. If you ask us to book,
-     we collect the details needed to book you and use them only for that.</p>
+<main id="main">
+<section class="doc-hero">
+  <div class="wrap">
+    <p class="eyebrow">Privacy</p>
+    <h1 class="h1">What Sophia sees, and what she keeps to herself.</h1>
+    <p class="meta">Last updated 4 December 2026. This notice covers Sophia, Relay&rsquo;s travel agent,
+      and this website. Relay is an early-stage company run by its two co-founders; this describes what
+      we actually do today, and we will update it before we do anything else.</p>
+  </div>
+</section>
 
-  <h2>How Relay reaches you</h2>
-  <p>Relay works in private iMessage conversations; it does not join group chats. Everyone on a
-     trip texts Relay themselves and joins the trip with its trip code, which the organiser shares.
-     If you no longer want to take part, tell Relay you&rsquo;re out, or write to
-     <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a> and we will delete your number.</p>
+<section class="doc-body">
+  <div class="wrap doc-layout">
+    <nav class="toc" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#reach">How Sophia reaches you</a>
+      <a href="#store">What we store</a>
+      <a href="#book">When you ask us to book</a>
+      <a href="#delete">Seeing and deleting</a>
+      <a href="#where">Where it&rsquo;s kept</a>
+      <a href="#waitlist">The waitlist form</a>
+      <a href="#processors">Who else processes it</a>
+      <a href="#retention">How long we keep it</a>
+      <a href="#rights">Your rights</a>
+      <a href="#children">Children</a>
+      <a href="#changes">Changes</a>
+    </nav>
 
-  <h2>What we store</h2>
-  <p>For each person on a trip:</p>
-  <ul>
-    <li>your phone number and the name you give Relay;</li>
-    <li>your answers for the trip: where you&rsquo;re travelling from, your dates, your budget and
-        what you want or want to avoid;</li>
-    <li>your vote, and the decision the trip reached;</li>
-    <li>your most recent messages with Relay (up to 40), so it can follow the conversation.</li>
-  </ul>
-  <p>Relay also remembers some things <strong>across trips</strong>, so you don&rsquo;t have to repeat
-     them: your home airport, travel preferences, and seat and bag preferences.</p>
+    <article class="doc">
+      <div class="glass summary">
+        <span class="k">The short version</span>
+        <p>Sophia is a travel agent you text. What you tell Sophia in your conversation with her is
+          <strong>never shown to anyone else on the trip</strong>, including the organiser. Everyone
+          sees the options and the outcome, not whose answer produced them. If you ask us to book, we
+          collect the details needed to book you and use them only for that.</p>
+      </div>
 
-  <h2>When you ask us to book</h2>
-  <p>When you reply &ldquo;book it&rdquo;, Relay asks for what an airline and hotel need: your legal
-     name, date of birth and email, and optionally your loyalty program numbers, Known Traveler
-     Number and seat preference. Relay keeps these for your next booking unless you ask it to
-     forget them.</p>
-  <p>These details go to our team by email. We use them to book your trip by hand, and share them
-     only with the airlines and hotels you&rsquo;re booked with, as they require. You pay through a
-     secure payment link from our payment provider. <strong>Relay will never ask you to text a card
-     number.</strong></p>
+      <h2 id="reach">How Sophia reaches you</h2>
+      <p>Sophia works in private iMessage conversations; she does not join group chats. Everyone on a
+        trip joins it themselves, using the invite link or trip code the organiser shares. If you no
+        longer want to take part, tell Sophia you&rsquo;re out, or write to
+        <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a> and we will delete your number.</p>
 
-  <h2>Seeing and deleting what Relay remembers</h2>
-  <ul>
-    <li>Text Relay &ldquo;what do you know about me&rdquo; to see what it remembers.</li>
-    <li>Text &ldquo;forget my birthday&rdquo;, or &ldquo;delete my info&rdquo; to remove everything it
-        remembers about you.</li>
-    <li>To delete your trips and messages too, write to
-        <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a>.</li>
-  </ul>
+      <h2 id="store">What we store</h2>
+      <p>For each person on a trip:</p>
+      <ul>
+        <li><span>your phone number and the name you give Sophia;</span></li>
+        <li><span>your answers for the trip: where you&rsquo;re travelling from, your dates, your budget and
+          what you want or want to avoid;</span></li>
+        <li><span>your vote, and the decision the trip reached;</span></li>
+        <li><span>your most recent messages with Sophia (up to 40), so she can follow the conversation.</span></li>
+      </ul>
+      <p>Sophia also remembers some things <strong>across trips</strong>, so you don&rsquo;t have to
+        repeat them: your home airport, travel preferences, and seat and bag preferences.</p>
 
-  <h2>Where it&rsquo;s kept</h2>
-  <p>Relay&rsquo;s working data is kept in a private file on the computer that runs it, and a copy
-     of trips, votes and decisions is kept in our database. We don&rsquo;t copy identity details
-     (legal names, birth dates, loyalty and Known Traveler numbers) into the database unless we
-     need them there to complete a booking.</p>
+      <h2 id="book">When you ask us to book</h2>
+      <p>When you reply &ldquo;book it&rdquo;, Sophia asks for what an airline and hotel need: your legal
+        name, date of birth and email, and optionally your loyalty program numbers, Known Traveler
+        Number and seat preference. Sophia keeps these for your next booking unless you ask her to
+        forget them.</p>
+      <p>These details go to our team by email. We use them to book your trip by hand, and share them
+        only with the airlines and hotels you&rsquo;re booked with, as they require. You pay through a
+        secure payment link from our payment provider. <strong>Sophia will never ask you to text a card
+        number.</strong></p>
 
-  <h2>The waitlist form</h2>
-  <p>If you sign up on this site we store your email address and whatever else you chose to
-     give us: name, group size, which chat app your group uses, when the trip is, and your
-     note. We also record your browser&rsquo;s user-agent string and which page you submitted
-     from, to tell real signups from bots.</p>
-  <p>We use it to decide who to onboard first and to email you about Relay. We do not sell it,
-     share it with advertisers, or add you to anyone else&rsquo;s list. Reply to any email from us,
-     or write to <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a>, and we will delete you.</p>
+      <h2 id="delete">Seeing and deleting what Sophia remembers</h2>
+      <ul>
+        <li><span>Text Sophia &ldquo;what do you know about me&rdquo; to see what she remembers.</span></li>
+        <li><span>Text &ldquo;forget my birthday&rdquo;, or &ldquo;delete my info&rdquo; to remove everything she
+          remembers about you.</span></li>
+        <li><span>To delete your trips and messages too, write to
+          <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a>.</span></li>
+      </ul>
 
-  <h2>Who else processes it</h2>
-  <ul>
-    <li><strong>Photon</strong> &mdash; delivers Relay&rsquo;s iMessages.</li>
-    <li><strong>Anthropic</strong> &mdash; its Claude models read your messages to understand
-        them, and write Relay&rsquo;s replies and options. Under Anthropic&rsquo;s commercial terms,
-        this content is not used to train its models.</li>
-    <li><strong>Resend</strong> &mdash; sends booking requests, including your booking details, to
-        our team by email.</li>
-    <li><strong>Supabase</strong> &mdash; our database, including the waitlist.</li>
-    <li><strong>Duffel</strong> &mdash; flight prices. It receives only routes and dates, nothing
-        about you.</li>
-    <li><strong>The airlines, hotels and payment provider</strong> for any trip you ask us to book.</li>
-  </ul>
+      <h2 id="where">Where it&rsquo;s kept</h2>
+      <p>Sophia&rsquo;s working data is kept in a private file on the computer that runs her, and a copy
+        of trips, votes and decisions is kept in our database. We don&rsquo;t copy identity details
+        (legal names, birth dates, loyalty and Known Traveler numbers) into the database unless we need
+        them there to complete a booking.</p>
 
-  <h2>How long we keep it</h2>
-  <p>Trip data is kept while the trip is live and for 12 months after, so a returning group
-     starts from what was already decided. What Relay remembers across trips is kept until you
-     ask it to forget it. Booking records are kept as long as the booking needs them and as long
-     as the law requires for our records. Waitlist entries are kept until you ask us to remove
-     them or until we close the beta list. Ask us to delete a trip and we delete it, including
-     the private answers attached to it.</p>
+      <h2 id="waitlist">The waitlist form</h2>
+      <p>If you sign up on this site we store your email address and whatever else you chose to give us:
+        name, group size, which chat app your group uses, when the trip is, and your note. We also record
+        your browser&rsquo;s user-agent string and which page you submitted from, to tell real signups
+        from bots.</p>
+      <p>We use it to decide who to onboard first and to email you about Relay. We do not sell it, share
+        it with advertisers, or add you to anyone else&rsquo;s list. Reply to any email from us, or write
+        to <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a>, and we will delete you.</p>
 
-  <h2>Your rights</h2>
-  <p>You can ask for a copy of what we hold about you, ask us to correct it, or ask us to delete
-     it. One email to <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a> is enough; we aim to
-     answer within seven days. If you are in the UK or EU you also have the right to complain
-     to your local data protection authority.</p>
+      <h2 id="processors">Who else processes it</h2>
+      <ul>
+        <li><span><strong>Photon</strong> &mdash; delivers Sophia&rsquo;s iMessages.</span></li>
+        <li><span><strong>Anthropic</strong> &mdash; its Claude models read your messages to understand
+          them, and write Sophia&rsquo;s replies and options. Under Anthropic&rsquo;s commercial terms, this
+          content is not used to train its models.</span></li>
+        <li><span><strong>Resend</strong> &mdash; sends booking requests, including your booking details,
+          to our team by email.</span></li>
+        <li><span><strong>Supabase</strong> &mdash; our database, including the waitlist.</span></li>
+        <li><span><strong>Duffel</strong> &mdash; flight prices. It receives only routes and dates,
+          nothing about you.</span></li>
+        <li><span><strong>The airlines, hotels and payment provider</strong> for any trip you ask us to
+          book.</span></li>
+      </ul>
 
-  <h2>Children</h2>
-  <p>Relay is not for people under 16. Don&rsquo;t give Relay the number of anyone under 16.</p>
+      <h2 id="retention">How long we keep it</h2>
+      <p>Trip data is kept while the trip is live and for 12 months after, so a returning group starts
+        from what was already decided. What Sophia remembers across trips is kept until you ask her to
+        forget it. Booking records are kept as long as the booking needs them and as long as the law
+        requires for our records. Waitlist entries are kept until you ask us to remove them or until we
+        close the beta list. Ask us to delete a trip and we delete it, including the private answers
+        attached to it.</p>
 
-  <h2>Changes</h2>
-  <p>If we change how any of this works we will update this page and date it. Material changes
-     get an email to everyone on the list.</p>
-</div></section></main>
+      <h2 id="rights">Your rights</h2>
+      <p>You can ask for a copy of what we hold about you, ask us to correct it, or ask us to delete it.
+        One email to <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a> is enough; we aim to answer
+        within seven days. If you are in the UK or EU you also have the right to complain to your local
+        data protection authority.</p>
 
-<footer class="foot"><div class="wrap foot-in">
-  <a href="/">Home</a><a href="terms.html">Terms</a>
-  <a href="mailto:tlong7@uw.edu">tlong7@uw.edu</a>
-  <span class="right">&copy; 2026 Relay</span>
-</div></footer>
+      <h2 id="children">Children</h2>
+      <p>Sophia is not for people under 16. Don&rsquo;t give Sophia the number of anyone under 16.</p>
+
+      <h2 id="changes">Changes</h2>
+      <p>If we change how any of this works we will update this page and date it. Material changes get
+        an email to everyone on the list.</p>
+
+      <p class="contact fine">Questions: <span class="copy">tlong7@uw.edu</span> &middot; See also our <a href="terms.html">terms</a>.</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="index.html" aria-label="Relay, home"><img src="relay-mark.png" alt="" width="34" height="34"><span>Relay</span></a>
+      <a href="sophia.html">Sophia</a>
+      <a href="floyd.html">Floyd</a>
+      <a href="api.html">For developers</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <div class="foot-bottom"><span class="copy">tlong7@uw.edu</span><span>&copy; 2026 Relay</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>
