@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Floyd: no frame of this page shows before its space is ready (first in <head>) -->
+<script>try{var m=JSON.parse(localStorage.getItem("floyd:cover")||"null"),p=location.pathname.replace(/\/index\.html?$/,"/");var n=function(x){return x.replace(/\.html?$/,"").replace(/(.)\/$/,"$1")||"/"};if(m&&localStorage.getItem("floyd:original")!=="1"&&!(m.exclude||[]).some(function(x){return x.slice(-1)==="*"?p.indexOf(x.slice(0,-1))===0:p===x})&&(!m.pages||m.pages.some(function(x){return n(x)===n(p)}))){var d=document.documentElement;d.dataset.floydBg=d.style.background;d.style.background=m.bg;d.setAttribute("data-floyd-cover","");setTimeout(function(){if(d.hasAttribute("data-floyd-cover")){d.removeAttribute("data-floyd-cover");d.style.background=d.dataset.floydBg||""}},6000)}}catch(e){}</script><style>html[data-floyd-cover] body{visibility:hidden}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy — Relay</title>
@@ -13,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Lexend+Exa:wght@500&display=swap">
 <link rel="stylesheet" href="brand.css">
-<script async src="https://floyd.relay-travel.ai/floyd/0.8.1/floyd.js"
-  integrity="sha384-qUP3XbfuDSzcgTjYV4gm7FboTCouAyER973l10Cgy7VzBgfmKyKR+vxU00Z5yP49" crossorigin="anonymous" data-site="RELAY-TRVL"></script>
+<script async src="https://floyd.relay-travel.ai/floyd/0.10.0/floyd.js"
+  integrity="sha384-WCTSe7Lr4Ab/ujJh1IN/zcvIodG84AmYm1S7l3UmvSTDKEOhe9dL9/99wNnZN42Z" crossorigin="anonymous" data-site="RELAY-TRVL"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
