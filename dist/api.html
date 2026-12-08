@@ -1,8 +1,8 @@
 <!doctype html><html><head>
 <!-- Floyd: no frame of this page shows before its space is ready (first in <head>) -->
 <script>try{var m=JSON.parse(localStorage.getItem("floyd:cover")||"null"),p=location.pathname.replace(/\/index\.html?$/,"/");var n=function(x){return x.replace(/\.html?$/,"").replace(/(.)\/$/,"$1")||"/"};if(m&&localStorage.getItem("floyd:original")!=="1"&&!(m.exclude||[]).some(function(x){return x.slice(-1)==="*"?p.indexOf(x.slice(0,-1))===0:p===x})&&(!m.pages||m.pages.some(function(x){return n(x)===n(p)}))){var d=document.documentElement;d.dataset.floydBg=d.style.background;d.style.background=m.bg;d.setAttribute("data-floyd-cover","");setTimeout(function(){if(d.hasAttribute("data-floyd-cover")){d.removeAttribute("data-floyd-cover");d.style.background=d.dataset.floydBg||""}},6000)}}catch(e){}</script><style>html[data-floyd-cover] body{visibility:hidden}</style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head>
-<script async src="https://floyd.relay-travel.ai/floyd/0.9.2/floyd.js"
-  integrity="sha384-b5pok1/Rgx1sQ+K//rB5xK5xeDb6EWkBpNlInSX4zIsz7uXdTWE8rdYU1MCptP+/" crossorigin="anonymous" data-site="RELAY-TRVL"></script>
+<script async src="https://floyd.relay-travel.ai/floyd/0.10.0/floyd.js"
+  integrity="sha384-WCTSe7Lr4Ab/ujJh1IN/zcvIodG84AmYm1S7l3UmvSTDKEOhe9dL9/99wNnZN42Z" crossorigin="anonymous" data-site="RELAY-TRVL"></script>
 <body>
 <title>Relay Engine — how Relay keeps a booked trip true</title>
 <meta name="description" content="The monitoring and recovery engine behind Relay: how a booked group trip is watched, how a break is detected, and how the fix gets proposed, approved and executed.">
